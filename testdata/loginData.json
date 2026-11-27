@@ -1,0 +1,34 @@
+{
+    "validUsers": [
+        {
+            "username": "testerharis01",
+            "password": "testerharis01",
+            "ExpectedMsg": "Welcome to Adactin Group of Hotels",
+            "ExpectedUser": "Hello testerharis01!"
+        }
+    ],
+    "invalidUsers": [
+        {
+            "case": "Wrong username and wrong password",
+            "username": "wronguser123",
+            "password": "wrongpass123",
+            "ExpectedError": "Invalid Login details"
+        },
+        {
+            "case": "Valid username with wrong password",
+            "username": "testerharis01",
+            "password": "wrongpass123",
+            "ExpectedError": "Invalid Login details"
+        },
+        {
+            "case": "Wrong username with valid password",
+            "username": "testerharis9999",
+            "password": "testerharis01",
+            "ExpectedError": "Invalid Login details"
+        }
+    ],
+    "protectedPages": [
+        "SearchHotel.php",
+        "BookedItinerary.php"
+    ]
+}

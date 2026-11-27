@@ -1,0 +1,65 @@
+{
+    "endpoints": {
+        "register": "/users/register",
+        "login": "/users/login",
+        "currentUser": "/users/current-user",
+        "updateAccount": "/users/update-account",
+        "replaceAccount": "/users/replace-account",
+        "deleteAccount": "/users/delete-account",
+        "userByUsername": "/users/user/"
+    },
+    "maxResponseTime": 10000,
+    "expectedHeaders": {
+        "content-type": "application/json"
+    },
+    "newUser": {
+        "fullname": "Shayan Tester",
+        "emailDomain": "@testmail.com",
+        "usernamePrefix": "shayan",
+        "password": "Shayan@12345"
+    },
+    "register": {
+        "expectedStatus": 201,
+        "expectedMessage": "User registered Successfully"
+    },
+    "login": {
+        "expectedStatus": 200,
+        "expectedMessage": "User Logged in successfully"
+    },
+    "currentUser": {
+        "expectedStatus": 200,
+        "expectedMessage": "Current user fetched successfully"
+    },
+    "patchUser": {
+        "payload": {
+            "fullname": "Shayan Patched"
+        },
+        "expectedStatus": 200,
+        "expectedMessage": "User details updated successfully"
+    },
+    "putUser": {
+        "payload": {
+            "fullname": "Shayan Replaced",
+            "usernameSuffix": "new"
+        },
+        "expectedStatus": 200,
+        "expectedMessage": "User details replaced successfully"
+    },
+    "deleteUser": {
+        "expectedStatus": 200,
+        "expectedMessage": "User account deleted successfully"
+    },
+    "invalidLogin": {
+        "payload": {
+            "username": "no_such_user_9876543",
+            "password": "Wrong@123"
+        },
+        "expectedStatus": 404,
+        "expectedMessage": "User does not Exists"
+    },
+    "unauthorized": {
+        "invalidToken": "invalid.token.value",
+        "expectedStatus": 401,
+        "expectedMessage": "Unauthorized Access"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "$id": "errorResponseSchema",
+    "type": "object",
+    "required": ["statusCode", "success", "message", "errors"],
+    "properties": {
+        "statusCode": { "type": "integer" },
+        "success": { "type": "boolean", "const": false },
+        "message": { "type": "string" },
+        "errors": { "type": "array" }
+    }
+}

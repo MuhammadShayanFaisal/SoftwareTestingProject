@@ -1,0 +1,28 @@
+{
+    "$id": "loginResponseSchema",
+    "type": "object",
+    "required": ["statusCode", "data", "message", "success"],
+    "properties": {
+        "statusCode": { "type": "integer" },
+        "message": { "type": "string" },
+        "success": { "type": "boolean", "const": true },
+        "data": {
+            "type": "object",
+            "required": ["user", "accessToken", "refreshToken"],
+            "properties": {
+                "accessToken": { "type": "string", "minLength": 20 },
+                "refreshToken": { "type": "string", "minLength": 20 },
+                "user": {
+                    "type": "object",
+                    "required": ["_id", "username", "email", "fullname"],
+                    "properties": {
+                        "_id": { "type": "string" },
+                        "username": { "type": "string" },
+                        "email": { "type": "string" },
+                        "fullname": { "type": "string" }
+                    }
+                }
+            }
+        }
+    }
+}

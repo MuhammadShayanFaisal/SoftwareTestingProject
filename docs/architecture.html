@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Framework Architecture - Playwright Automation (Adactin + User API)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f6fa;
+    color: #1f2937;
+    padding: 28px;
+    width: 1400px;
+  }
+  h1 { font-size: 26px; text-align: center; margin-bottom: 4px; }
+  .sub { text-align: center; color: #6b7280; font-size: 14px; margin-bottom: 22px; }
+
+  .row { display: flex; gap: 14px; align-items: stretch; }
+  .layer {
+    border-radius: 10px;
+    padding: 12px 14px;
+    border: 2px solid;
+    background: #fff;
+  }
+  .layer h2 { font-size: 15px; margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .layer h2 span { font-weight: 400; font-size: 12px; color: #6b7280; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 12.5px; padding: 5px 9px; border-radius: 6px;
+    background: #f3f4f6; border: 1px solid #e5e7eb; font-family: Consolas, monospace;
+  }
+  .note { font-size: 12px; color: #4b5563; margin-top: 7px; line-height: 1.45; }
+
+  .arrow { text-align: center; font-size: 22px; color: #6b7280; line-height: 1; margin: 6px 0; }
+  .arrow small { font-size: 12px; display: block; }
+
+  .data    { border-color: #f59e0b; } .data h2 { color: #b45309; }
+  .tests   { border-color: #3b82f6; } .tests h2 { color: #1d4ed8; }
+  .hooks   { border-color: #8b5cf6; } .hooks h2 { color: #6d28d9; }
+  .pom     { border-color: #10b981; } .pom h2 { color: #047857; }
+  .utils   { border-color: #ec4899; } .utils h2 { color: #be185d; }
+  .engine  { border-color: #374151; background: #1f2937; color: #fff; } .engine h2 { color: #fff; } .engine .chip { background:#374151; border-color:#4b5563; color:#fff; }
+  .aut     { border-color: #0ea5e9; } .aut h2 { color: #0369a1; }
+  .report  { border-color: #ef4444; } .report h2 { color: #b91c1c; }
+  .config  { border-color: #6b7280; } .config h2 { color: #374151; }
+
+  .flex1 { flex: 1; } .flex2 { flex: 2; }
+  .side { display: flex; flex-direction: column; gap: 14px; width: 300px; }
+  .main { flex: 1; display: flex; flex-direction: column; }
+  .legend { margin-top: 16px; font-size: 12px; color: #6b7280; text-align: center; }
+</style>
+</head>
+<body>
+  <h1>Playwright + JavaScript Automation Framework — Architecture</h1>
+  <div class="sub">Application Under Test: Adactin Hotel App (UI) &nbsp;|&nbsp; User Management REST API (API)</div>
+
+  <div class="row">
+    <div class="main">
+
+      <!-- Test Data -->
+      <div class="layer data">
+        <h2>1. Test Data Layer <span>testdata/ — data driven (JSON)</span></h2>
+        <div class="chips">
+          <div class="chip">loginData.json</div>
+          <div class="chip">hotelData.json</div>
+          <div class="chip">apiData.json</div>
+          <div class="chip">schemas/userResponseSchema.json</div>
+          <div class="chip">schemas/loginResponseSchema.json</div>
+          <div class="chip">schemas/errorResponseSchema.json</div>
+        </div>
+        <div class="note">Users, search &amp; booking inputs, expected messages, API endpoints, payloads, expected status codes and JSON schemas. No hardcoded values in tests.</div>
+      </div>
+      <div class="arrow">▼<small>imported by</small></div>
+
+      <!-- Test Suites -->
+      <div class="layer tests">
+        <h2>2. Test Suites &amp; Test Cases <span>tests/ — 20 test cases</span></h2>
+        <div class="row">
+          <div class="flex1">
+            <div class="chips">
+              <div class="chip">ui/positive.spec.js — TC01–TC05</div>
+              <div class="chip">ui/negative.spec.js — TC06–TC10</div>
+              <div class="chip">ui/e2e.spec.js — TC11–TC12</div>
+            </div>
+          </div>
+          <div class="flex1">
+            <div class="chips">
+              <div class="chip">api/userApi.spec.js — TC13–TC20</div>
+            </div>
+            <div class="note">GET · POST · PUT · PATCH · DELETE — status, body, schema, headers, response time</div>
+          </div>
+        </div>
+        <div class="note">test.describe → suites · test.step → readable steps · tags (@ui @api @smoke @negative @e2e @popup) for selective runs</div>
+      </div>
+      <div class="arrow">▼<small>use fixtures &amp; hooks</small></div>
+
+      <!-- Hooks -->
+      <div class="layer hooks">
+        <h2>3. Fixtures &amp; Hooks Layer <span>fixtures/</span></h2>
+        <div class="chips">
+          <div class="chip">globalSetup.js</div>
+          <div class="chip">globalTeardown.js</div>
+          <div class="chip">testSetup.js (UI)</div>
+          <div class="chip">apiSetup.js (API)</div>
+          <div class="chip">beforeAll / afterAll</div>
+          <div class="chip">beforeEach / afterEach</div>
+        </div>
+        <div class="note">Browser &amp; page setup/closure · open app URL before each test · page-object fixtures · API user create → cleanup · screenshot after each test + failure screenshot · logs attached to report</div>
+      </div>
+      <div class="arrow">▼<small>call</small></div>
+
+      <!-- POM + API helper -->
+      <div class="row">
+        <div class="layer pom flex2">
+          <h2>4a. Page Object Model <span>pages/</span></h2>
+          <div class="chips">
+            <div class="chip">BasePage</div>
+            <div class="chip">LoginPage</div>
+            <div class="chip">SearchHotelPage</div>
+            <div class="chip">SelectHotelPage</div>
+            <div class="chip">BookHotelPage</div>
+            <div class="chip">BookingConfirmationPage</div>
+            <div class="chip">BookedItineraryPage</div>
+            <div class="chip">LogoutPage</div>
+          </div>
+          <div class="note">Each page = one class with its locators + actions. All extend BasePage (navigation, header links, logout, headings, screenshots).</div>
+        </div>
+        <div class="layer pom flex1">
+          <h2>4b. API Layer <span>utilities/apiHelper.js</span></h2>
+          <div class="chips">
+            <div class="chip">sendRequest()</div>
+            <div class="chip">registerUser()</div>
+            <div class="chip">loginUser()</div>
+            <div class="chip">deleteUser()</div>
+            <div class="chip">validateSchema()</div>
+          </div>
+        </div>
+      </div>
+      <div class="arrow">▼<small>drive</small></div>
+
+      <!-- Playwright engine -->
+      <div class="layer engine">
+        <h2>5. Playwright Engine</h2>
+        <div class="chips">
+          <div class="chip">Browser (Chromium) → page</div>
+          <div class="chip">APIRequestContext → request</div>
+          <div class="chip">Auto-waiting · actionTimeout (implicit wait)</div>
+          <div class="chip">Screenshot · Video · Trace on failure</div>
+        </div>
+      </div>
+      <div class="arrow">▼</div>
+
+      <!-- AUT -->
+      <div class="row">
+        <div class="layer aut flex1">
+          <h2>6a. Adactin Hotel App <span>UI</span></h2>
+          <div class="note">adactinhotelapp.com — Login → Search → Select → Book → Confirmation → Itinerary → Logout</div>
+        </div>
+        <div class="layer aut flex1">
+          <h2>6b. User Management API <span>REST</span></h2>
+          <div class="note">api-testing-postman.vercel.app/api/v1 — register, login, current-user, update, replace, delete</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Side column -->
+    <div class="side">
+      <div class="layer utils">
+        <h2>Utilities Layer <span>utilities/</span></h2>
+        <div class="chips">
+          <div class="chip">config.js</div>
+          <div class="chip">logger.js</div>
+          <div class="chip">screenshot.js</div>
+          <div class="chip">waits.js</div>
+          <div class="chip">alertHandler.js</div>
+          <div class="chip">dateHelper.js</div>
+          <div class="chip">apiHelper.js</div>
+          <div class="chip">cleanReports.js</div>
+        </div>
+        <div class="note">Used by every layer: configuration, logging, screenshots, explicit waits, alert/popup handling, dynamic dates.</div>
+      </div>
+
+      <div class="layer config">
+        <h2>Configuration</h2>
+        <div class="chips">
+          <div class="chip">playwright.config.js</div>
+          <div class="chip">package.json scripts</div>
+        </div>
+        <div class="note">Projects (chromium, api), timeouts, workers, reporters, global hooks, failure artifacts.</div>
+      </div>
+
+      <div class="layer report" style="flex:1">
+        <h2>Reporting</h2>
+        <div class="chips">
+          <div class="chip">allure-results/</div>
+          <div class="chip">allure-report/</div>
+          <div class="chip">allure-report-single/</div>
+          <div class="chip">playwright-report/</div>
+          <div class="chip">logs/execution.log</div>
+          <div class="chip">screenshots/</div>
+        </div>
+        <div class="note">One Allure report for UI + API: summary, pass/fail per test, steps, step screenshots, failure screenshots, video, trace, execution time, logs, environment, tags.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">Flow: Test Data → Test Spec → Fixtures/Hooks → Page Object / API Helper → Playwright → Application → Allure Report</div>
+</body>
+</html>

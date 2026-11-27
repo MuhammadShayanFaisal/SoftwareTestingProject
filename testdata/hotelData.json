@@ -1,0 +1,61 @@
+{
+    "search": {
+        "location": "Sydney",
+        "hotels": "Hotel Creek",
+        "Roomtype": "Standard",
+        "Roomnos": "2",
+        "checkinAfterDays": 7,
+        "checkoutAfterDays": 11,
+        "Adultsperroom": "2",
+        "Childrenperroom": "1"
+    },
+    "e2eSearch": {
+        "location": "Sydney",
+        "hotels": "Hotel Creek",
+        "Roomtype": "Standard",
+        "Roomnos": "3",
+        "checkinAfterDays": 10,
+        "checkoutAfterDays": 20,
+        "Adultsperroom": "3",
+        "Childrenperroom": "2"
+    },
+    "booking": {
+        "firstname": "Ali",
+        "lastname": "Usman",
+        "address": "Gurumandir, Garden East Karachi",
+        "creditcard": "7772222555666666",
+        "creditcardtype": "Master Card",
+        "creditcardexpmonth": "January",
+        "creditcardexpyear": "2030",
+        "CVV": "866"
+    },
+    "invalidCardBooking": {
+        "firstname": "Ali",
+        "lastname": "Usman",
+        "address": "Gurumandir, Garden East Karachi",
+        "creditcard": "1234",
+        "creditcardtype": "Master Card",
+        "creditcardexpmonth": "January",
+        "creditcardexpyear": "2030",
+        "CVV": "866"
+    },
+    "messages": {
+        "message1": "Select Hotel",
+        "message2": "Book A Hotel",
+        "message3": "Booking Confirmation",
+        "message4": "Booked Itinerary",
+        "message5": "You have successfully logged out.",
+        "cancelPopup": "Are you sure, you want to cancel the booking with Order no.",
+        "cancelSuccess": "The booking has been cancelled."
+    },
+    "errors": {
+        "locationError": "Please Select a Location",
+        "firstnameError": "Please Enter your First Name",
+        "lastnameError": "Please Enter you Last Name",
+        "addressError": "Please Enter your Address",
+        "ccNumError": "Please Enter your 16 Digit Credit Card Number",
+        "ccTypeError": "Please Select your Credit Card Type",
+        "ccExpiryError": "Please Select your Credit Card Expiry Month",
+        "cvvError": "Please Enter your Credit Card CVV Number"
+    }
+}

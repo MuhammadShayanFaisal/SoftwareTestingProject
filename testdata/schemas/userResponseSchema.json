@@ -1,0 +1,23 @@
+{
+    "$id": "userResponseSchema",
+    "type": "object",
+    "required": ["statusCode", "data", "message", "success"],
+    "properties": {
+        "statusCode": { "type": "integer" },
+        "message": { "type": "string" },
+        "success": { "type": "boolean", "const": true },
+        "data": {
+            "type": "object",
+            "required": ["_id", "username", "email", "fullname", "createdAt", "updatedAt"],
+            "properties": {
+                "_id": { "type": "string" },
+                "username": { "type": "string" },
+                "email": { "type": "string" },
+                "fullname": { "type": "string" },
+                "createdAt": { "type": "string" },
+                "updatedAt": { "type": "string" }
+            },
+            "not": { "required": ["password"] }
+        }
+    }
+}
