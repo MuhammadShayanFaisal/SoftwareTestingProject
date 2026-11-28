@@ -1,5 +1,4 @@
-// "npm test" se pehle purane reports/results delete karta hai
-// taake Allure report mein sirf latest run ke results aayein
+// Deletes old reports before "npm test" so the report shows only the latest run
 
 const fs = require('fs');
 

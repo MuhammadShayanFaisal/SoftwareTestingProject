@@ -4,15 +4,14 @@ import logger from '../utilities/logger.js';
 import { attachStepScreenshot } from '../utilities/screenshot.js';
 import { waitForPageLoad } from '../utilities/waits.js';
 
-// BasePage - sab pages isko extend karte hain
-// Common cheezein: navigation, header links, logout, heading, screenshot
+// Parent class for all pages: navigation, header links, logout, headings, screenshots
 
 class BasePage {
 
     constructor(page) {
         this.page = page;
 
-        // Header ke links (login ke baad har page pe hote hain)
+        // Header links (visible on every page after login)
         this.searchHotelLink = page.locator('a[href="SearchHotel.php"]');
         this.bookedItineraryLink = page.locator('a[href="BookedItinerary.php"]');
         this.changePasswordLink = page.locator('a[href="ChangePassword.php"]');
@@ -26,7 +25,7 @@ class BasePage {
         await waitForPageLoad(this.page);
     }
 
-    // Text se heading dhoondta hai (nth(index) se zyada reliable)
+    // Finds a page heading by its text
     heading(text) {
         return this.page.locator('.login_title', { hasText: text });
     }
@@ -45,7 +44,7 @@ class BasePage {
         });
     }
 
-    // Header wale Logout link se logout (kisi bhi page se)
+    // Logout using the header link (works from any page)
     async logoutFromHeader() {
         await test.step('Logout from header link', async () => {
             logger.info('Logout link click');

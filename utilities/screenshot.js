@@ -20,7 +20,7 @@ export async function attachScreenshotAfterEach(page, testInfo) {
         contentType: 'image/png',
     });
 
-    // test fail hua to alag se Failure Screenshot attach + screenshots/failures folder mein save
+    // on failure: attach Failure Screenshot and save it to screenshots/failures
     if (testInfo.status !== testInfo.expectedStatus) {
         await testInfo.attach('Failure Screenshot', {
             body: screenshot,
@@ -30,7 +30,7 @@ export async function attachScreenshotAfterEach(page, testInfo) {
     }
 }
 
-/** Screenshot ko file ki shakal mein save karta hai (screenshots folder) */
+/** Saves a screenshot as a file in the screenshots folder */
 export async function saveScreenshot(page, name) {
     const screenshot = await page.screenshot({ fullPage: true });
     return saveToFolder(screenshot, 'steps', name);

@@ -1,29 +1,29 @@
 import config from './config.js';
 
 // Common wait utilities (explicit waits)
-// Implicit wait playwright.config.js mein actionTimeout se set hai
+// Implicit wait is set via actionTimeout in playwright.config.js
 
-/** Element visible hone tak wait */
+/** Wait until element is visible */
 export async function waitForVisible(locator, timeout = config.actionTimeout) {
     await locator.waitFor({ state: 'visible', timeout });
 }
 
-/** Element hide/remove hone tak wait */
+/** Wait until element is hidden/removed */
 export async function waitForHidden(locator, timeout = config.actionTimeout) {
     await locator.waitFor({ state: 'hidden', timeout });
 }
 
-/** Page poora load hone tak wait */
+/** Wait until page is loaded */
 export async function waitForPageLoad(page) {
     await page.waitForLoadState('domcontentloaded', { timeout: config.navigationTimeout });
 }
 
-/** URL match hone tak wait (regex ya string) */
+/** Wait until URL matches (regex or string) */
 export async function waitForURL(page, urlPattern) {
     await page.waitForURL(urlPattern, { timeout: config.navigationTimeout });
 }
 
-/** Input field mein value aane tak wait (jaise Order No generate hone mein time lagta hai) */
+/** Wait until an input gets a value (e.g. generated Order No) */
 export async function waitForInputValue(locator, timeout = config.longWait) {
     await locator.waitFor({ state: 'visible', timeout });
     const start = Date.now();
@@ -34,5 +34,5 @@ export async function waitForInputValue(locator, timeout = config.longWait) {
         }
         await locator.page().waitForTimeout(500);
     }
-    throw new Error(`Input value nahi aayi ${timeout}ms mein`);
+    throw new Error(`Input value did not appear within ${timeout}ms`);
 }

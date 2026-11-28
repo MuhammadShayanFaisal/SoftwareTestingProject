@@ -1,7 +1,7 @@
 import fs from 'fs';
 import config from '../utilities/config.js';
 
-// Global Teardown - poore test run ke baad sirf EK dafa chalta hai
+// Runs ONCE after the whole test run
 
 async function globalTeardown() {
     const line = `[${new Date().toISOString()}] [INFO] ===== TEST RUN FINISHED | Report: npm run allure:report =====`;

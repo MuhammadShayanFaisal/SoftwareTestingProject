@@ -20,7 +20,7 @@ class SearchHotelPage extends BasePage {
         this.locationError = page.locator('#location_span');
     }
 
-    // data = testdata/hotelData.json ka "search" object
+    // data = "search" object from testdata/hotelData.json
     async searchhotel(data) {
         const checkinDate = getFutureDate(data.checkinAfterDays);
         const checkoutDate = getFutureDate(data.checkoutAfterDays);

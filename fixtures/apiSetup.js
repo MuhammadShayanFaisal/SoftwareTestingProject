@@ -2,9 +2,8 @@ import { test as base } from '@playwright/test';
 import logger from '../utilities/logger.js';
 import { generateUser, registerUser, loginUser, deleteUser } from '../utilities/apiHelper.js';
 
-// API tests ke liye fixtures
-// apiUser fixture: test se pehle naya user register + login, test ke baad delete (cleanup)
-// Is tarah har API test independent hai (dusre test pe depend nahi karta)
+// API fixtures: apiUser registers + logs in a fresh user before the test and deletes it after,
+// so every API test is independent
 
 export const test = base.extend({
 
@@ -18,14 +17,14 @@ export const test = base.extend({
         const apiUser = { ...user, token, deleted: false };
         await use(apiUser);
 
-        // TEARDOWN - agar test ne khud delete nahi kiya to yahan delete
+        // TEARDOWN - delete the user unless the test already did
         if (!apiUser.deleted) {
             await deleteUser(request, apiUser.token);
             logger.info(`apiUser fixture: cleanup - user ${apiUser.username} deleted`);
         }
     },
 
-    // Har API test ke logs report mein attach
+    // Attach execution logs of every API test to the report
     apiLogs: [
         async ({}, use, testInfo) => {
             logger.startTest();

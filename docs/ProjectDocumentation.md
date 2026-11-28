@@ -41,7 +41,7 @@ The goal is to build a maintainable automation framework with Playwright and Jav
 JSON Test Data (testdata/)
         │
         ▼
-Test Spec (tests/ui, tests/api)  ── test.describe / test / test.step / expect / tags
+Test Spec (tests/ui, tests/api)  ── test.describe / test / test.step / expect
         │
         ▼
 Fixtures & Hooks (fixtures/)     ── globalSetup → beforeAll → beforeEach → [test] → afterEach → afterAll → globalTeardown
@@ -150,7 +150,7 @@ Configured in `playwright.config.js` with three reporters: `list` (terminal), `h
 
 The report contains:
 - **Test summary:** total, passed, failed and broken tests, plus total duration
-- **Detailed results:** pass/fail per test, grouped by suite, with tags (`@ui`, `@api`, `@smoke`, `@negative`, `@e2e`, `@popup`)
+- **Detailed results:** pass/fail per test, grouped by suite (Positive, Negative, End to End, API)
 - **Steps:** every `test.step` and every Playwright action
 - **Screenshots:** one at each important step, a final screenshot, and a **failure screenshot** when a test fails
 - **Video and trace** for failed tests

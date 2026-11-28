@@ -3,11 +3,11 @@ import config from './config.js';
 import logger from './logger.js';
 import apiData from '../testdata/apiData.json';
 
-// API ke reusable methods - har test mein same code dobara na likhna pare
+// Reusable API methods
 
 const ajv = new Ajv({ allErrors: true });
 
-/** Full URL banata hai: base + endpoint */
+/** Builds full URL: base + endpoint */
 export function apiUrl(endpoint) {
     return `${config.apiBaseURL}${endpoint}`;
 }
@@ -17,10 +17,7 @@ export function authHeader(token) {
     return { Authorization: `Bearer ${token}` };
 }
 
-/**
- * Request bhejta hai aur response time bhi measure karta hai
- * method = get / post / put / patch / delete
- */
+/** Sends a request (get/post/put/patch/delete) and measures response time */
 export async function sendRequest(request, method, endpoint, options = {}) {
     const url = apiUrl(endpoint);
     const start = Date.now();
@@ -31,7 +28,7 @@ export async function sendRequest(request, method, endpoint, options = {}) {
     return { response, responseTime };
 }
 
-/** JSON schema validate karta hai, errors return karta hai (khali array = valid) */
+/** Validates body against a JSON schema; returns errors (empty array = valid) */
 export function validateSchema(schema, body) {
     const validate = ajv.getSchema(schema.$id) || ajv.compile(schema);
     const valid = validate(body);
@@ -42,7 +39,7 @@ export function validateSchema(schema, body) {
     return [];
 }
 
-/** Har run mein unique user data (taake "already exists" error na aaye) */
+/** Unique user data for every run (avoids "already exists" errors) */
 export function generateUser() {
     const unique = `${Date.now()}${Math.floor(Math.random() * 1000)}`;
     const username = `${apiData.newUser.usernamePrefix}${unique}`;
@@ -59,7 +56,7 @@ export async function registerUser(request, user) {
     return await sendRequest(request, 'post', apiData.endpoints.register, { data: user });
 }
 
-/** Login API - token return karta hai */
+/** Login API - returns the access token */
 export async function loginUser(request, user) {
     const result = await sendRequest(request, 'post', apiData.endpoints.login, {
         data: { username: user.username, password: user.password },
@@ -68,7 +65,7 @@ export async function loginUser(request, user) {
     return { ...result, body, token: body.data ? body.data.accessToken : undefined };
 }
 
-/** Delete API (cleanup ke liye bhi use hota hai) */
+/** Delete API (also used for cleanup) */
 export async function deleteUser(request, token) {
     return await sendRequest(request, 'delete', apiData.endpoints.deleteAccount, {
         headers: authHeader(token),

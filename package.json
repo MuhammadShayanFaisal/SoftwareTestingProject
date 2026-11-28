@@ -9,8 +9,6 @@
     "test:ui": "playwright test --project=chromium",
     "test:api": "playwright test --project=api",
     "test:headed": "playwright test --project=chromium --headed",
-    "test:smoke": "playwright test --grep @smoke",
-    "test:negative": "playwright test --grep @negative",
     "allure:generate": "allure generate allure-results --clean -o allure-report",
     "allure:open": "allure open allure-report",
     "allure:report": "npm run allure:generate && npm run allure:open",

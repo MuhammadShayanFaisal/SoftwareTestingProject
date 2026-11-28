@@ -22,8 +22,8 @@ test.describe('End to End Test Cases', () => {
     logger.info('Suite END: End to End Test Cases');
   });
 
-  // TC11: Poora flow ek test mein
-  test('TC11 - E2E: Login > Search > Book > Itinerary > Logout', { tag: ['@ui', '@e2e', '@smoke'] }, async ({ page, loginPage, searchPage, selectPage, bookPage, confirmationPage, itineraryPage, logoutPage }) => {
+  // TC11: Complete booking flow
+  test('TC11 - E2E: Login > Search > Book > Itinerary > Logout', async ({ page, loginPage, searchPage, selectPage, bookPage, confirmationPage, itineraryPage, logoutPage }) => {
 
     await expect(page).toHaveTitle(/Adactin/);
     await loginPage.login(user.username, user.password);
@@ -41,7 +41,7 @@ test.describe('End to End Test Cases', () => {
     await expect(confirmationPage.heading(msg.message3)).toBeVisible();
     const orderNumber = await confirmationPage.getOrderNumber();
     await expect(confirmationPage.itinerary).toBeEnabled();
-    await saveScreenshot(page, `Booking_Confirmation_${orderNumber}`);   // proof file screenshots/steps mein
+    await saveScreenshot(page, `Booking_Confirmation_${orderNumber}`);   // saved to screenshots/steps
 
     await confirmationPage.bookingconfirmation();
     await expect(itineraryPage.heading(msg.message4)).toBeVisible();
@@ -54,8 +54,8 @@ test.describe('End to End Test Cases', () => {
     await expect(page).toHaveTitle(/Adactin/);
   });
 
-  // TC12: Booking cancel karna - confirm() popup handle karna (Alerts/Popups)
-  test('TC12 - Cancel booking from Booked Itinerary (confirm popup handling)', { tag: ['@ui', '@e2e', '@popup'] }, async ({ loginPage, searchPage, selectPage, bookPage, confirmationPage, itineraryPage, logoutPage }) => {
+  // TC12: Cancel booking - confirm() popup handling
+  test('TC12 - Cancel booking from Booked Itinerary (confirm popup handling)', async ({ loginPage, searchPage, selectPage, bookPage, confirmationPage, itineraryPage, logoutPage }) => {
 
     await loginPage.login(user.username, user.password);
     await searchPage.searchhotel(hotelData.search);
@@ -63,18 +63,18 @@ test.describe('End to End Test Cases', () => {
     await bookPage.bookingform(hotelData.booking);
     const orderNumber = await confirmationPage.getOrderNumber();
 
-    // header ke link se navigation
+    // navigate using header link
     await itineraryPage.goToBookedItinerary();
     await expect(itineraryPage.heading(msg.message4)).toBeVisible();
     await itineraryPage.searchOrder(orderNumber);
 
-    // Pehle popup pe Cancel (dismiss) -> booking delete nahi honi chahiye
+    // Dismiss popup -> booking should remain
     const dismissMsg = await itineraryPage.cancelBooking(orderNumber, false);
     expect(dismissMsg).toContain(msg.cancelPopup);
     expect(dismissMsg).toContain(orderNumber);
     await expect(itineraryPage.cancelButton(orderNumber)).toBeVisible();
 
-    // Ab popup pe OK (accept) -> booking cancel ho jani chahiye
+    // Accept popup -> booking should be cancelled
     const acceptMsg = await itineraryPage.cancelBooking(orderNumber, true);
     expect(acceptMsg).toContain(orderNumber);
     await expect(itineraryPage.resultMessage).toContainText(msg.cancelSuccess);
@@ -84,7 +84,7 @@ test.describe('End to End Test Cases', () => {
       await expect(itineraryPage.cancelButton(orderNumber)).toHaveCount(0);
     });
 
-    // header ke Logout link se logout
+    // logout using header link
     await itineraryPage.logoutFromHeader();
     await expect(logoutPage.message5).toContainText(msg.message5);
   });

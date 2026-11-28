@@ -28,7 +28,7 @@ class BookHotelPage extends BasePage {
         this.cvvError = page.locator('#cc_cvv_span');
     }
 
-    // data = testdata/hotelData.json ka "booking" object
+    // data = "booking" object from testdata/hotelData.json
     async bookingform(data) {
         logger.info(`Booking form: ${data.firstname} ${data.lastname}, card ${data.creditcardtype}`);
 

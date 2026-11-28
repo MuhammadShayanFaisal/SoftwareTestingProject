@@ -22,7 +22,7 @@ test.describe('Positive Test Cases', () => {
   });
 
   // TC01: Successful login
-  test('TC01 - Successful login with valid credentials', { tag: ['@ui', '@positive', '@smoke'] }, async ({ page, loginPage, searchPage }) => {
+  test('TC01 - Successful login with valid credentials', async ({ page, loginPage, searchPage }) => {
 
     await test.step('Verify login page is opened', async () => {
       await expect(page).toHaveTitle(/Adactin/);
@@ -41,14 +41,14 @@ test.describe('Positive Test Cases', () => {
 
   test.describe('Hotel Booking Flow', () => {
 
-    // beforeEach: har booking test se pehle login
+    // beforeEach: login before every booking test
     test.beforeEach(async ({ loginPage, page }) => {
       await loginPage.login(user.username, user.password);
       await expect(page).toHaveURL(/SearchHotel/);
     });
 
     // TC02: Valid hotel search
-    test('TC02 - Valid hotel search with correct filters', { tag: ['@ui', '@positive', '@smoke'] }, async ({ page, searchPage, selectPage }) => {
+    test('TC02 - Valid hotel search with correct filters', async ({ page, searchPage, selectPage }) => {
       await searchPage.searchhotel(hotelData.search);
 
       await test.step('Verify Select Hotel page', async () => {
@@ -60,7 +60,7 @@ test.describe('Positive Test Cases', () => {
     });
 
     // TC03: Hotel selection and booking
-    test('TC03 - Successful hotel selection and booking', { tag: ['@ui', '@positive'] }, async ({ page, searchPage, selectPage, bookPage, confirmationPage }) => {
+    test('TC03 - Successful hotel selection and booking', async ({ page, searchPage, selectPage, bookPage, confirmationPage }) => {
       await searchPage.searchhotel(hotelData.search);
       await selectPage.selecthotel();
 
@@ -77,7 +77,7 @@ test.describe('Positive Test Cases', () => {
     });
 
     // TC04: Booking confirmation
-    test('TC04 - Booking confirmation shown', { tag: ['@ui', '@positive'] }, async ({ searchPage, selectPage, bookPage, confirmationPage }) => {
+    test('TC04 - Booking confirmation shown', async ({ searchPage, selectPage, bookPage, confirmationPage }) => {
       await searchPage.searchhotel(hotelData.search);
       await selectPage.selecthotel();
       await bookPage.bookingform(hotelData.booking);
@@ -93,7 +93,7 @@ test.describe('Positive Test Cases', () => {
     });
 
     // TC05: Logout after booking
-    test('TC05 - Successful logout after booking', { tag: ['@ui', '@positive', '@smoke'] }, async ({ page, searchPage, selectPage, bookPage, confirmationPage, itineraryPage, logoutPage }) => {
+    test('TC05 - Successful logout after booking', async ({ page, searchPage, selectPage, bookPage, confirmationPage, itineraryPage, logoutPage }) => {
       await searchPage.searchhotel(hotelData.search);
       await selectPage.selecthotel();
       await bookPage.bookingform(hotelData.booking);

@@ -81,8 +81,6 @@ SoftwareTestingProject/
 | `npm run test:ui` | Runs only the UI tests (Chromium) |
 | `npm run test:api` | Runs only the API tests |
 | `npm run test:headed` | Runs the UI tests with the browser visible |
-| `npm run test:smoke` | Runs only tests tagged `@smoke` |
-| `npm run test:negative` | Runs only tests tagged `@negative` |
 | `npx playwright test tests/ui/positive.spec.js --project=chromium --headed` | Runs a single file |
 | `npx playwright test -g "TC12"` | Runs a single test by name |
 
@@ -101,7 +99,7 @@ npm run report              # Playwright's own HTML report
 
 The Allure report includes:
 - a test summary (total, passed, failed) and execution time per test
-- detailed **pass/fail** results, grouped by suite, with tags
+- detailed **pass/fail** results, grouped by suite
 - **step-by-step** execution (`test.step`) with a **screenshot at each step**
 - on failure: a **failure screenshot**, **video**, **trace** and the error message
 - **execution logs** attached to every test

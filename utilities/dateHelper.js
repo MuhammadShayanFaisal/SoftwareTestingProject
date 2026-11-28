@@ -1,5 +1,4 @@
-// Adactin dd/mm/yyyy format mein date leta hai
-// Hardcoded dates purani ho jati hain, is liye aaj ki date se aage ki date banate hain
+// Returns a future date (today + N days) in dd/mm/yyyy format used by Adactin
 
 export function getFutureDate(daysFromToday) {
     const date = new Date();

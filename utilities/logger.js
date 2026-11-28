@@ -2,8 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import config from './config.js';
 
-// Simple logger - console pe bhi print karta hai aur logs/execution.log file mein bhi likhta hai
-// Har test ke logs memory mein bhi rakhta hai taake afterEach hook unhe report mein attach kar sake
+// Simple logger: writes to logs/execution.log and keeps current test logs for the report
 
 const logFile = path.join(config.logDir, 'execution.log');
 let testLogs = [];
@@ -12,7 +11,7 @@ function write(level, message) {
     const time = new Date().toISOString();
     const line = `[${time}] [${level}] ${message}`;
 
-    // terminal pe bhi dekhna ho to: LOG_TO_CONSOLE=true
+    // print to terminal only when LOG_TO_CONSOLE=true
     if (process.env.LOG_TO_CONSOLE === 'true') {
         console.log(line);
     }
@@ -29,10 +28,10 @@ const logger = {
     warn: (message) => write('WARN', message),
     error: (message) => write('ERROR', message),
 
-    // naye test se pehle purane logs clear
+    // clear logs before a new test
     startTest: () => { testLogs = []; },
 
-    // current test ke saare logs ek string mein
+    // all logs of the current test as one string
     getTestLogs: () => testLogs.join('\n'),
 };
 

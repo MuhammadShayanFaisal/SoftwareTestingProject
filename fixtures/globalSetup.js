@@ -1,8 +1,7 @@
 import fs from 'fs';
 import config from '../utilities/config.js';
 
-// Global Setup - poore test run se pehle sirf EK dafa chalta hai
-// Purane logs aur screenshots saaf karta hai taake har run fresh ho
+// Runs ONCE before the whole test run: cleans old logs and screenshots
 
 async function globalSetup() {
     for (const folder of [config.logDir, config.screenshotDir]) {

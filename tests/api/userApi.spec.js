@@ -10,7 +10,7 @@ import {
 
 const ep = apiData.endpoints;
 
-// Common checks jo har successful response pe lagte hain
+// Common checks: content-type header and response time
 async function verifyCommon(response, responseTime) {
   expect(response.headers()['content-type']).toContain(apiData.expectedHeaders['content-type']);
   expect(responseTime).toBeLessThan(apiData.maxResponseTime);
@@ -32,7 +32,7 @@ test.describe('API Test Cases - User Module', () => {
   });
 
   // TC13: POST - Register
-  test('TC13 - POST Register a new user', { tag: ['@api', '@positive', '@smoke'] }, async ({ request }) => {
+  test('TC13 - POST Register a new user', async ({ request }) => {
     const user = generateUser();
 
     const { response, responseTime } = await test.step('Send POST /users/register', async () => {
@@ -50,13 +50,13 @@ test.describe('API Test Cases - User Module', () => {
       await verifyCommon(response, responseTime);
     });
 
-    // cleanup - banaya hua user delete
+    // cleanup - delete the created user
     const { token } = await loginUser(request, user);
     await deleteUser(request, token);
   });
 
   // TC14: POST - Login
-  test('TC14 - POST Login with valid credentials returns token', { tag: ['@api', '@positive', '@smoke'] }, async ({ request, apiUser }) => {
+  test('TC14 - POST Login with valid credentials returns token', async ({ request, apiUser }) => {
     const { response, responseTime, body } = await test.step('Send POST /users/login', async () => {
       return await loginUser(request, apiUser);
     });
@@ -72,7 +72,7 @@ test.describe('API Test Cases - User Module', () => {
   });
 
   // TC15: GET - Current user
-  test('TC15 - GET current user details with token', { tag: ['@api', '@positive', '@smoke'] }, async ({ request, apiUser }) => {
+  test('TC15 - GET current user details with token', async ({ request, apiUser }) => {
     const { response, responseTime } = await test.step('Send GET /users/current-user', async () => {
       return await sendRequest(request, 'get', ep.currentUser, { headers: authHeader(apiUser.token) });
     });
@@ -90,7 +90,7 @@ test.describe('API Test Cases - User Module', () => {
   });
 
   // TC16: PATCH - Partial update
-  test('TC16 - PATCH update account fullname', { tag: ['@api', '@positive'] }, async ({ request, apiUser }) => {
+  test('TC16 - PATCH update account fullname', async ({ request, apiUser }) => {
     const payload = { fullname: apiData.patchUser.payload.fullname, email: apiUser.email };
 
     const { response, responseTime } = await test.step('Send PATCH /users/update-account', async () => {
@@ -105,7 +105,7 @@ test.describe('API Test Cases - User Module', () => {
       expect(response.status()).toBe(apiData.patchUser.expectedStatus);
       expect(body.message).toBe(apiData.patchUser.expectedMessage);
       expect(body.data.fullname).toBe(payload.fullname);
-      expect(body.data.username).toBe(apiUser.username);   // username same rehna chahiye
+      expect(body.data.username).toBe(apiUser.username);   // username must not change
       expect(validateSchema(userSchema, body)).toEqual([]);
       await verifyCommon(response, responseTime);
     });
@@ -117,7 +117,7 @@ test.describe('API Test Cases - User Module', () => {
   });
 
   // TC17: PUT - Full replace
-  test('TC17 - PUT replace account details', { tag: ['@api', '@positive'] }, async ({ request, apiUser }) => {
+  test('TC17 - PUT replace account details', async ({ request, apiUser }) => {
     const newUsername = `${apiUser.username}${apiData.putUser.payload.usernameSuffix}`;
     const payload = {
       fullname: apiData.putUser.payload.fullname,
@@ -151,12 +151,12 @@ test.describe('API Test Cases - User Module', () => {
   });
 
   // TC18: DELETE - Delete account
-  test('TC18 - DELETE user account', { tag: ['@api', '@positive'] }, async ({ request, apiUser }) => {
+  test('TC18 - DELETE user account', async ({ request, apiUser }) => {
     const { response, responseTime } = await test.step('Send DELETE /users/delete-account', async () => {
       return await deleteUser(request, apiUser.token);
     });
     const body = await response.json();
-    apiUser.deleted = true;   // fixture ko batana ke cleanup ki zaroorat nahi
+    apiUser.deleted = true;   // tell fixture no cleanup is needed
 
     await test.step('Validate delete response', async () => {
       expect(response.status()).toBe(apiData.deleteUser.expectedStatus);
@@ -172,7 +172,7 @@ test.describe('API Test Cases - User Module', () => {
   });
 
   // TC19: Negative - Login with non-existing user
-  test('TC19 - POST Login with non-existing user (negative)', { tag: ['@api', '@negative'] }, async ({ request }) => {
+  test('TC19 - POST Login with non-existing user (negative)', async ({ request }) => {
     const { response, responseTime } = await test.step('Send POST /users/login with invalid user', async () => {
       return await sendRequest(request, 'post', ep.login, { data: apiData.invalidLogin.payload });
     });
@@ -188,7 +188,7 @@ test.describe('API Test Cases - User Module', () => {
   });
 
   // TC20: Negative - Protected API without valid token
-  test('TC20 - GET current user without/invalid token (negative)', { tag: ['@api', '@negative'] }, async ({ request }) => {
+  test('TC20 - GET current user without/invalid token (negative)', async ({ request }) => {
 
     await test.step('Without token -> 401', async () => {
       const { response, responseTime } = await sendRequest(request, 'get', ep.currentUser);

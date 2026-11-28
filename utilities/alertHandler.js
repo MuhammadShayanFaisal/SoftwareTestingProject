@@ -1,26 +1,26 @@
 import logger from './logger.js';
 
-// Alerts / Popups (JS alert, confirm, prompt) handle karne ke liye
-// Note: listener action se PEHLE lagana zaroori hai, warna dialog miss ho jayega
+// Handles JS alert / confirm / prompt popups.
+// Register the listener BEFORE the action that opens the dialog
 
-/** Agle dialog ko Accept (OK) karega aur uska message return karega */
+/** Accepts (OK) the next dialog and returns its message */
 export function acceptNextDialog(page) {
     return new Promise((resolve) => {
         page.once('dialog', async (dialog) => {
             const message = dialog.message();
-            logger.info(`Dialog aaya (${dialog.type()}): "${message}" -> Accept`);
+            logger.info(`Dialog (${dialog.type()}): "${message}" -> Accept`);
             await dialog.accept();
             resolve(message);
         });
     });
 }
 
-/** Agle dialog ko Dismiss (Cancel) karega aur uska message return karega */
+/** Dismisses (Cancel) the next dialog and returns its message */
 export function dismissNextDialog(page) {
     return new Promise((resolve) => {
         page.once('dialog', async (dialog) => {
             const message = dialog.message();
-            logger.info(`Dialog aaya (${dialog.type()}): "${message}" -> Dismiss`);
+            logger.info(`Dialog (${dialog.type()}): "${message}" -> Dismiss`);
             await dialog.dismiss();
             resolve(message);
         });

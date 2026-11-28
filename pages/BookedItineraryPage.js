@@ -16,7 +16,7 @@ class BookedItineraryPage extends BasePage {
         this.resultMessage = page.locator('#search_result_error');
     }
 
-    // Har booking row mein "Cancel <OrderNo>" button hota hai
+    // Each booking row has a "Cancel <OrderNo>" button
     cancelButton(orderNumber) {
         return this.page.locator(`input[value="Cancel ${orderNumber}"]`);
     }
@@ -30,8 +30,7 @@ class BookedItineraryPage extends BasePage {
         });
     }
 
-    // Cancel button pe confirm() popup aata hai
-    // accept = true -> OK, accept = false -> Cancel
+    // Cancel button opens a confirm() popup: accept = true clicks OK, false clicks Cancel
     async cancelBooking(orderNumber, accept = true) {
         return await test.step(`Cancel booking ${orderNumber} (popup ${accept ? 'accept' : 'dismiss'})`, async () => {
             const dialogMessage = accept ? acceptNextDialog(this.page) : dismissNextDialog(this.page);

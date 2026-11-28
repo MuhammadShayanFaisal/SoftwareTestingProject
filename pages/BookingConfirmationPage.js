@@ -13,7 +13,7 @@ class BookingConfirmationPage extends BasePage {
         this.itinerary = page.locator('#my_itinerary');
     }
 
-    // Order No generate hone mein time lagta hai, is liye explicit wait
+    // Order No takes time to generate, so use an explicit wait
     async getOrderNumber() {
         return await test.step('Get generated Order No', async () => {
             const orderNumber = await waitForInputValue(this.orderno, config.longWait);

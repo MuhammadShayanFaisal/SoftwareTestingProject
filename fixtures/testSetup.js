@@ -11,12 +11,11 @@ import config from '../utilities/config.js';
 import logger from '../utilities/logger.js';
 import { attachScreenshotAfterEach } from '../utilities/screenshot.js';
 
-// UI tests ke liye custom fixtures + hooks
-// Page objects fixtures ke through dete hain (Part 05 note: beforeEach mein "let login" share karna galat hai)
+// UI fixtures and hooks. Page objects are provided as fixtures so each test gets its own instances
 
 export const test = base.extend({
 
-    // ---- Page Object fixtures (har test ko naye objects milte hain) ----
+    // ---- Page Object fixtures ----
     loginPage: async ({ page }, use) => { await use(new LoginPage(page)); },
     searchPage: async ({ page }, use) => { await use(new SearchHotelPage(page)); },
     selectPage: async ({ page }, use) => { await use(new SelectHotelPage(page)); },
@@ -25,10 +24,10 @@ export const test = base.extend({
     itineraryPage: async ({ page }, use) => { await use(new BookedItineraryPage(page)); },
     logoutPage: async ({ page }, use) => { await use(new LogoutPage(page)); },
 
-    // ---- Auto hook: har test se pehle URL open + test ke baad screenshot & logs ----
+    // ---- Auto hook: open URL before each test, attach screenshot & logs after it ----
     pageSetup: [
         async ({ page }, use, testInfo) => {
-            // SETUP (beforeEach jaisa)
+            // SETUP (like beforeEach)
             logger.startTest();
             logger.info(`===== START: ${testInfo.title} =====`);
             const basePage = new BasePage(page);
@@ -36,7 +35,7 @@ export const test = base.extend({
 
             await use();
 
-            // TEARDOWN (afterEach jaisa)
+            // TEARDOWN (like afterEach)
             await attachScreenshotAfterEach(page, testInfo);
             logger.info(`===== END: ${testInfo.title} | Status: ${testInfo.status} =====`);
             await testInfo.attach('Execution Logs', {

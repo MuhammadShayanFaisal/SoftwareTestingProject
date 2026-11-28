@@ -9,11 +9,11 @@ import config from './utilities/config.js';
 export default defineConfig({
   testDir: './tests',
 
-  /* Global hooks - poore run se pehle aur baad mein ek dafa */
+  /* Global hooks - run once before and after the whole run */
   globalSetup: './fixtures/globalSetup.js',
   globalTeardown: './fixtures/globalTeardown.js',
 
-  /* Ek test ka max time */
+  /* Max time for one test */
   timeout: config.testTimeout,
   expect: { timeout: config.actionTimeout },
 
@@ -23,7 +23,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
   retries: process.env.CI ? 1 : 0,
-  /* Adactin site slow hai, zyada workers se tests flaky ho jate hain */
+  /* Adactin is slow, too many workers make tests flaky */
   workers: process.env.CI ? 1 : 3,
 
   /* Reporters: console (list) + Playwright HTML + Allure (Part 04) */
@@ -48,16 +48,16 @@ export default defineConfig({
   use: {
     baseURL: config.baseURL,
     headless: true,
-    /* Implicit wait - har action (click/fill) itna wait karega */
+    /* Implicit wait for every action (click/fill) */
     actionTimeout: config.actionTimeout,
     navigationTimeout: config.navigationTimeout,
-    /* Failure pe screenshot, video aur trace report mein */
+    /* Screenshot, video and trace on failure */
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
     trace: 'retain-on-failure',
   },
 
-  /* Projects: UI tests browser mein, API tests bina browser ke */
+  /* Projects: UI tests in browser, API tests without browser */
   projects: [
     {
       name: 'chromium',
@@ -69,7 +69,7 @@ export default defineConfig({
       testDir: './tests/api',
     },
 
-    /* Cross browser testing ke liye uncomment karein */
+    /* Uncomment for cross browser testing */
     // {
     //   name: 'firefox',
     //   testDir: './tests/ui',
